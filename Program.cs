@@ -4,36 +4,23 @@ public record Product(string name, string type, double price, int qty);
 
 public class InventoryManager
 {
-    public ArrayList items = new ArrayList();
-    public void AddItem(object x)
+    private List<Product> _products = new List<Product>();
+    public void AddProduct(Product product)
     {
-        items.Add(x);
+        _products.Add(product);
     }
-    public ArrayList GetItems()
+    public IEnumerable<Product> GetAllProducts()
     {
-        return items;
+        return _products;
     }
-    public int filterByType(string t)
-    {
-        int c = 0;
-        foreach (var i in items)
-        {
-            Product pr = (Product)i;
-            if (pr.type == t)
-            {
-                c++;
-            }
-        }
-        return c;
-    }
+    public int CountByType(string t) => _products.Where(p => p.type == t).Count();
     public void CheckQty()
     {
-        foreach (var i in items)
+        foreach (var product in _products)
         {
-            Product p = (Product)i;
-            if (p.qty < 10)
+            if (product.qty < 10)
             {
-                Console.WriteLine("LOW!!!: " + p.name + " q=" + p.qty);
+                Console.WriteLine("LOW!!!: " + product.name + " q=" + product.qty);
             }
         }
     }
@@ -43,10 +30,10 @@ public class Program
     public static void Main()
     {
         InventoryManager inv = new InventoryManager();
-        inv.AddItem(new Product("Milk", "Food", 5.0, 8));
-        inv.AddItem(new Product("Laptop", "Elec", 900.0, 2));
-        inv.AddItem(new Product("Mouse", "Elec", 20.0, 40));
-        Console.WriteLine(inv.filterByType("Elec"));
+        inv.AddProduct(new Product("Milk", "Food", 5.0, 8));
+        inv.AddProduct(new Product("Laptop", "Elec", 900.0, 2));
+        inv.AddProduct(new Product("Mouse", "Elec", 20.0, 40));
+        Console.WriteLine(inv.CountByType("Elec"));
         inv.CheckQty();
     }
 }
