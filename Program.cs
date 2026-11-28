@@ -1,19 +1,7 @@
 ﻿using System;
 using System.Collections;
-public class ProductClass
-{
-    public string name;
-    public string type;
-    public double price;
-    public int qty;
-    public ProductClass(string n, string t, double p, int q)
-    {
-        name = n;
-        type = t;
-        price = p;
-        qty = q;
-    }
-}
+public record Product(string name, string type, double price, int qty);
+
 public class InventoryManager
 {
     public ArrayList items = new ArrayList();
@@ -30,7 +18,7 @@ public class InventoryManager
         int c = 0;
         foreach (var i in items)
         {
-            ProductClass pr = (ProductClass)i;
+            Product pr = (Product)i;
             if (pr.type == t)
             {
                 c++;
@@ -42,7 +30,7 @@ public class InventoryManager
     {
         foreach (var i in items)
         {
-            ProductClass p = (ProductClass)i;
+            Product p = (Product)i;
             if (p.qty < 10)
             {
                 Console.WriteLine("LOW!!!: " + p.name + " q=" + p.qty);
@@ -55,9 +43,9 @@ public class Program
     public static void Main()
     {
         InventoryManager inv = new InventoryManager();
-        inv.AddItem(new ProductClass("Milk", "Food", 5.0, 8));
-        inv.AddItem(new ProductClass("Laptop", "Elec", 900.0, 2));
-        inv.AddItem(new ProductClass("Mouse", "Elec", 20.0, 40));
+        inv.AddItem(new Product("Milk", "Food", 5.0, 8));
+        inv.AddItem(new Product("Laptop", "Elec", 900.0, 2));
+        inv.AddItem(new Product("Mouse", "Elec", 20.0, 40));
         Console.WriteLine(inv.filterByType("Elec"));
         inv.CheckQty();
     }
