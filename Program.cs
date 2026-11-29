@@ -14,14 +14,8 @@ public class InventoryManager
 {
     private List<Product> _products = new List<Product>();
     public event EventHandler<QtyLimitEventArgs>? QtyLimit;
-    public void AddProduct(Product product)
-    {
-        _products.Add(product);
-    }
-    public IEnumerable<Product> GetAllProducts()
-    {
-        return _products;
-    }
+    public void AddProduct(Product product) => _products.Add(product);
+    public IEnumerable<Product> GetAllProducts() => _products;
     public int CountByType(ProductType type) => _products.Where(p => p.type == type).Count();
     public void CheckQtyLimit(int limit)
     {
